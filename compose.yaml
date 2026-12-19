@@ -1,0 +1,26 @@
+services:
+  dashboard:
+    container_name: lemkelab-live
+    build: .
+    restart: unless-stopped
+    user: "1654:1654"
+    ports:
+      - "127.0.0.1:8085:8080"
+      - "127.0.0.1:8086:8081"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      DOTNET_EnableDiagnostics: "0"
+      Dashboard__TokenFile: /run/secrets/ingest-token
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - /etc/lemkelab-live/ingest.token:/run/secrets/ingest-token:ro
+    networks: [live_internal]
+networks:
+  live_internal:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: br-lemkelive

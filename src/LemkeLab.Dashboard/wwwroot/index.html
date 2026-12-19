@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10151c">
+<title>Lemke Lab · HomeLab</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="brand" href="#overview" aria-label="Lemke Lab Startseite"><span class="brand-mark">L<span>.</span></span><span>lemke<span class="brand-accent">lab</span><small>LIVE INFRASTRUCTURE</small></span></a>
+  <nav aria-label="Navigation">
+    <a class="nav-link" href="#overview" data-nav="overview" aria-current="location"><span class="nav-icon">⌂</span> Übersicht</a>
+    <a class="nav-link" href="#monitoring" data-nav="monitoring"><span class="nav-icon">⌁</span> Monitoring</a>
+    <a class="nav-link" href="#services" data-nav="services"><span class="nav-icon">≋</span> Dienste</a>
+    <a class="nav-link" href="#projects" data-nav="projects"><span class="nav-icon">◇</span> Projekte</a>
+    <a class="nav-link" href="#system" data-nav="system"><span class="nav-icon">▤</span> Infrastruktur</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="device"><span class="device-mark"><i></i><i></i><i></i><i></i></span><span><strong>homelab</strong><small>Raspberry Pi 4B · ARM64</small></span></div>
+    <div class="sidebar-note">Private Startseite</div>
+  </div>
+</aside>
+<main id="overview">
+<header class="topbar">
+  <span class="breadcrumb">HomeLab <span>/</span> Übersicht</span>
+  <div class="top-actions"><span id="today" class="date">—</span><span class="avatar" aria-label="René">R</span></div>
+</header>
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow"><span class="accent-dot"></span> DEIN PERSÖNLICHES LAB</div><h1 id="greeting">Willkommen, René<span>.</span></h1><p>Deine Infrastruktur, Dienste und Projekte an einem Ort.</p></div>
+  <div class="hero-clock"><span id="clock">--:--</span><small>LOKALE ZEIT · EUROPE/BERLIN</small></div>
+</section>
+<div class="live-strip"><span id="live-badge" class="live-badge waiting"><span class="live-dot"></span><span id="live-state">Warte auf Messdaten</span></span><span id="live-time" class="live-time">Noch kein Messwert empfangen</span></div>
+<section class="metrics live-metrics" aria-label="Live-Systemwerte">
+  <article class="metric"><span class="metric-label">CPU-Auslastung</span><strong id="metric-cpu">—</strong><meter id="meter-cpu" min="0" max="100" value="0" hidden aria-label="CPU-Auslastung"></meter><span>Host · alle Kerne</span></article>
+  <article class="metric"><span class="metric-label">Arbeitsspeicher</span><strong id="metric-ram">—</strong><meter id="meter-ram" min="0" max="100" value="0" hidden aria-label="RAM-Auslastung"></meter><span id="ram-detail">Keine Daten</span></article>
+  <article class="metric"><span class="metric-label">CPU-Temperatur</span><strong id="metric-temp">—</strong><meter id="meter-temp" min="0" max="100" value="0" hidden aria-label="CPU-Temperatur"></meter><span>Thermalsensor des Pi</span></article>
+  <article class="metric"><span class="metric-label">Root-Dateisystem</span><strong id="metric-disk">—</strong><meter id="meter-disk" min="0" max="100" value="0" hidden aria-label="Speicherbelegung"></meter><span id="disk-detail">Keine Daten</span></article>
+</section>
+<section id="monitoring" class="section">
+  <div class="section-head"><div><h2>Dienstestatus</h2><p>Messwerte aus Uptime Kuma · ohne Zugangsdaten zum Kuma-Konto.</p></div><a class="subtle-link" href="https://monitor.lemke-lab.com" target="_blank" rel="noopener noreferrer">Kuma öffnen ↗</a></div>
+  <div class="monitor-panel">
+    <div class="monitor-summary"><span><span class="summary-dot green"></span><strong id="count-up">—</strong> Online</span><span><span class="summary-dot red"></span><strong id="count-down">—</strong> Offline</span><span><span class="summary-dot amber"></span><strong id="count-other">—</strong> Andere / unbekannt</span></div>
+    <div id="monitor-notice" class="monitor-notice" role="status">Die erste Messung wird erwartet.</div>
+    <div class="monitor-table-wrap" id="monitor-table-wrap" hidden><table class="monitor-table"><thead><tr><th>Dienst</th><th>Status</th><th>Antwort</th><th>24h verfügbar</th><th>Letzte Messung</th></tr></thead><tbody id="monitor-body"></tbody></table></div>
+    <p class="monitor-foot">Kuma-Statusseiten können Messwerte bis zu fünf Minuten zwischenspeichern. Ältere oder fehlende Heartbeats werden als unbekannt angezeigt.</p>
+  </div>
+</section>
+<section id="services" class="section">
+  <div class="section-head"><div><h2>Dienste</h2><p>Öffne deine Verwaltungsoberflächen und Testseiten.</p></div><div class="search-wrap"><label class="sr-only" for="search">Dienste und Projekte suchen</label><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Suchen…" autocomplete="off"><kbd>/</kbd></div></div>
+  <div class="filters" aria-label="Dienste filtern"><button type="button" class="filter active" data-filter="all" aria-pressed="true">Alle</button><button type="button" class="filter" data-filter="monitoring" aria-pressed="false">Monitoring</button><button type="button" class="filter" data-filter="admin" aria-pressed="false">Verwaltung</button><button type="button" class="filter" data-filter="web" aria-pressed="false">Web</button></div>
+  <div id="service-grid" class="service-grid">
+    <a class="service kuma" data-category="monitoring" data-keywords="uptime kuma monitor verfügbarkeit ausfälle ssl" href="https://monitor.lemke-lab.com" target="_blank" rel="noopener noreferrer"><div class="card-top"><span class="app-icon">U<span>↗</span></span><span class="tag protected">Privat</span></div><h3>Uptime Kuma</h3><p>Verfügbarkeit, Antwortzeiten und Ausfallüberwachung.</p><div class="card-bottom"><span>monitor.lemke-lab.com</span><span class="arrow" aria-hidden="true">↗</span></div></a>
+    <a class="service netdata" data-category="monitoring" data-keywords="netdata system cpu ram temperatur netzwerk sd" href="https://netdata.lemke-lab.com" target="_blank" rel="noopener noreferrer"><div class="card-top"><span class="app-icon bars"><i></i><i></i><i></i><i></i></span><span class="tag protected">Privat</span></div><h3>Netdata</h3><p>CPU, RAM, Temperatur und Systemmetriken in Echtzeit.</p><div class="card-bottom"><span>netdata.lemke-lab.com</span><span class="arrow" aria-hidden="true">↗</span></div></a>
+    <a class="service portainer" data-category="admin" data-keywords="portainer docker container verwaltung heimnetz" href="https://192.168.178.49:9443" target="_blank" rel="noopener noreferrer"><div class="card-top"><span class="app-icon cubes"><i></i><i></i><i></i><i></i></span><span class="tag local">Nur Heimnetz</span></div><h3>Portainer</h3><p>Container, Stacks, Volumes und Docker-Netzwerke.</p><div class="card-bottom"><span>192.168.178.49:9443</span><span class="arrow" aria-hidden="true">↗</span></div></a>
+    <a class="service cloudflare" data-category="admin" data-keywords="cloudflare zero trust tunnel access dns sicherheit" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer"><div class="card-top"><span class="app-icon cloud">☁</span><span class="tag external">Extern</span></div><h3>Cloudflare</h3><p>Domains, Tunnel, DNS und Zugriffsschutz verwalten.</p><div class="card-bottom"><span>dash.cloudflare.com</span><span class="arrow" aria-hidden="true">↗</span></div></a>
+    <a class="service web" data-category="web" data-keywords="öffentliche public test web nginx homepage" href="https://test.lemke-lab.com" target="_blank" rel="noopener noreferrer"><div class="card-top"><span class="app-icon globe">◎</span><span class="tag public">Öffentlich</span></div><h3>Public Test</h3><p>Öffentliche Testseite über den HomeLab-Tunnel.</p><div class="card-bottom"><span>test.lemke-lab.com</span><span class="arrow" aria-hidden="true">↗</span></div></a>
+    <a class="service private" data-category="web" data-keywords="private test access sicherheit login" href="https://private-test.lemke-lab.com" target="_blank" rel="noopener noreferrer"><div class="card-top"><span class="app-icon lock"><i></i></span><span class="tag protected">Privat</span></div><h3>Private Test</h3><p>Testseite für den geschützten Cloudflare-Zugang.</p><div class="card-bottom"><span>private-test.lemke-lab.com</span><span class="arrow" aria-hidden="true">↗</span></div></a>
+  </div><p id="no-services" class="empty" hidden>Keine passenden Dienste gefunden.</p>
+</section>
+<section id="projects" class="section">
+ <div class="section-head"><div><h2>Meine Projekte</h2><p>Platz für deine nächsten Deployments.</p></div></div>
+ <div class="project-grid">
+  <article class="project" data-keywords="familyhub familie essen einkaufen blazor"><div class="project-top"><span class="project-icon family">FH</span><span class="tag planned">Nicht angebunden</span></div><h3>FamilyHub</h3><p>Familienorganisation, Essensplanung und gemeinsame Einkaufslisten.</p><div class="project-stack"><span>C#</span><span>Blazor</span><span>PostgreSQL</span></div></article>
+  <article class="project" data-keywords="myleasingtracker leasing tesla pwa c#"><div class="project-top"><span class="project-icon leasing">ML</span><span class="tag planned">Nicht angebunden</span></div><h3>MyLeasingTracker</h3><p>Leasing-Kilometer, Fahrzeugdaten und persönliche Auswertungen.</p><div class="project-stack"><span>C#</span><span>Blazor WASM</span><span>Tesla API</span></div></article>
+ </div><p id="no-projects" class="empty" hidden>Keine passenden Projekte gefunden.</p>
+</section>
+<section id="system" class="section">
+ <div class="section-head"><div><h2>Infrastruktur</h2><p>Konfiguration und Betriebsinformationen.</p></div></div>
+ <div class="infra-grid">
+  <article class="infra"><h3>Netzwerk &amp; Zugang</h3><dl><div><dt>Hostname</dt><dd id="metric-host">homelab</dd></div><div><dt>Uptime</dt><dd id="metric-uptime">—</dd></div><div><dt>Lokale IPv4</dt><dd>192.168.178.49</dd></div><div><dt>Öffentliche Portfreigaben</dt><dd>Keine</dd></div><div><dt>Remote-Verwaltung</dt><dd>Cloudflare Access</dd></div></dl></article>
+  <article class="infra"><h3>Wartung</h3><dl><div><dt>Systemupdates</dt><dd>Automatisch konfiguriert</dd></div><div><dt>Container-Updates</dt><dd>Manuell</dd></div><div><dt>Backups</dt><dd class="pending">Noch offen</dd></div><div><dt>Live-Systemdaten</dt><dd><a href="https://netdata.lemke-lab.com" target="_blank" rel="noopener noreferrer">Netdata ↗</a></dd></div></dl></article>
+ </div>
+</section>
+<footer><span>lemke<span class="brand-accent">lab</span> · HomeLab</span><span>Live-Dashboard · Messdaten werden nicht dauerhaft gespeichert</span></footer>
+</main>
+</div>
+</body>
+</html>

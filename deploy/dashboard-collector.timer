@@ -1,0 +1,8 @@
+[Unit]
+Description=Collect HomeLab telemetry every 30 seconds
+[Timer]
+OnBootSec=45s
+OnUnitInactiveSec=25s
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

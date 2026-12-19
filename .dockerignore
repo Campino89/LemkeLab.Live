@@ -1,0 +1,8 @@
+**/bin
+**/obj
+**/__pycache__
+.git
+.vs
+**/*.token
+**/.env
+TestResults

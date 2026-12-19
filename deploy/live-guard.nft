@@ -1,0 +1,14 @@
+destroy table inet lemkelab_live_guard
+table inet lemkelab_live_guard {
+    chain forward {
+        type filter hook forward priority -150; policy accept;
+        # No new traffic forwarded into or out of this dedicated bridge.
+        iifname "br-lemkelive" ct state { new, invalid, untracked } counter drop
+        oifname "br-lemkelive" ct state { new, invalid, untracked } counter drop
+    }
+    chain input {
+        type filter hook input priority -150; policy accept;
+        # Host-originated sockets work; unsolicited requests back to host do not.
+        iifname "br-lemkelive" ct state { new, invalid, untracked } counter drop
+    }
+}

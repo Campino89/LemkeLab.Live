@@ -1,0 +1,9 @@
+[Unit]
+Description=Isolate LemkeLab live dashboard Docker network
+Before=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/nft -f /etc/lemkelab-live/live-guard.nft
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target
